@@ -1,0 +1,48 @@
+services:
+  redis:
+    image: redis:8.2.3-alpine
+    container_name: redis
+    restart: always
+    entrypoint: ["/init.sh"]
+    ports:
+      - 6379:6379
+    volumes:
+      - redis-data:/data
+      - ./init.sh:/init.sh
+    networks:
+      - my_custom_network
+
+  go-backend:
+    build: ./Backend-Golang
+    container_name: backend-golang
+    restart: unless-stopped
+    ports:
+      - 1234:1234
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=mypass
+      - ENV=docker
+    networks:
+      - my_custom_network
+  
+  vue-app:
+    build: ./Frontend-Vue
+    container_name: frontend-vue
+    restart: unless-stopped
+    ports:
+      - 5173:80
+    depends_on:
+      - go-backend
+    # environment:
+    #   - API_ENDPOINT=http://backend-golang:1234/api/v1
+    networks:
+      - my_custom_network
+volumes:
+  redis-data:
+
+networks:
+  my_custom_network:      
+    driver: bridge
