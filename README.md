@@ -8,3 +8,13 @@ To run the application with docker, we need the following commands:
 ```
 docker compose up -d
 ```
+
+## Screenshots
+1. it05-1
+![](https://github.com/PPunyapatt/Queue-System/blob/main/Image/it05-1.png)
+
+2. it05-2
+![](https://github.com/PPunyapatt/Queue-System/blob/main/Image/it05-2.png)
+
+3. it05-3
+![](https://github.com/PPunyapatt/Queue-System/blob/main/Image/it05-3.png)
