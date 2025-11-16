@@ -1,4 +1,5 @@
 <template>
+    <TopBar title="IT 05-1" />
     <v-container class="fill-height d-flex flex-column justify-center align-center">
         <v-btn 
             color="primary" 
@@ -21,10 +22,8 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
+import TopBar from '../components/TopBar.vue'
 const router = useRouter()
-function go() { 
-    router.push('/it05-2') 
-}
 
 
 </script>
@@ -56,5 +55,10 @@ h1 {
     font-size: 1.3rem;
     width: 300px;
 }
+
+/* .v-app-bar-title {
+  text-align: center;
+  width: 100%;
+} */
 
 </style>

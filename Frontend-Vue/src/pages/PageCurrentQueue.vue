@@ -1,4 +1,5 @@
 <template>
+    <TopBar title="IT 05-2" />
     <v-container class="fill-height d-flex flex-column justify-center align-center">
         <div class="text-h4 mb-6">หมายเลขคิว</div>
         <div class="text-h1 mb-6">{{ state.queue_number }}</div>
@@ -27,7 +28,7 @@ import { format, parseISO } from "date-fns";
 import service from "../services/api-services"
 import Alert from "../components/Alert.vue"
 import Loading from "../components/Loading.vue"
-
+import TopBar from '../components/TopBar.vue'
 const state = reactive({ 
     date: "",
     time: "",

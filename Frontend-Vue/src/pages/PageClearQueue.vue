@@ -1,4 +1,5 @@
 <template>
+    <TopBar title="IT 05-3" />
     <v-container class="fill-height d-flex flex-column justify-center align-center">
         <v-btn color="primary" class="btn mb-10" @click="resetQueue">ล้างคิว</v-btn>
         <div class="text-h5 mb-2">หมายเลขคิวปัจจุบัน</div>
@@ -31,6 +32,7 @@ import service from "../services/api-services"
 import Alert from "../components/Alert.vue"
 import Loading from "../components/Loading.vue"
 import SnackBar from "../components/SnackBar.vue"
+import TopBar from '../components/TopBar.vue'
 const router = useRouter()
 const state = reactive({ 
     loading: false,
@@ -103,4 +105,9 @@ onMounted(() => {
 .btn {
     width: 300px;
 }
+
+/* .v-app-bar-title {
+  text-align: center;
+  width: 100%;
+} */
 </style>
