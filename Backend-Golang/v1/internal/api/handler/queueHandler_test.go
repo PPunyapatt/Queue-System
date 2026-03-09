@@ -44,11 +44,11 @@ func TestGetQueueIncrHandler(t *testing.T) {
 		mockSvc := service.NewQueueServiceMock()
 		h := handler.ServiceNew(mockSvc)
 
-		app.Get("/queue/increase", h.GetQueueIncr)
+		app.Post("/inventory", h.GetQueueIncr)
 
 		mockSvc.On("GetQueueIncr", mock.Anything).
 			Return(
-				(*constant.Queue)(nil),
+				nil,
 				helper.ErrorQueueIsFull,
 			)
 
