@@ -19,7 +19,7 @@ type testCase struct {
 func TestGetQueueIncr(t *testing.T) {
 	cases := []testCase{
 		{name: "GetQueueIncr service success : idx = 1", currIdxIncr: 1, expected: "A0"},
-		{name: "GetQueueIncr service success : idx = 11", currIdxIncr: 11, expected: "B0"},
+		{name: "GetQueueIncr service success : idx = 2", currIdxIncr: 11, expected: "B0"},
 		{name: "GetQueueIncr service success : idx = 260", currIdxIncr: 260, expected: "Z9"},
 	}
 
@@ -41,7 +41,7 @@ func TestGetQueueIncr(t *testing.T) {
 		mockRepo := repository.NewQueueRepositoryMock()
 		svc := service.NewQueueService(mockRepo)
 
-		mockRepo.On("GetCurrentIndexIncr", mock.Anything).Return(0, helper.ErrorQueueIsFull)
+		mockRepo.On("GetCurrentIndexIncr", mock.Anything).Return(261, helper.ErrorQueueIsFull)
 
 		_, err := svc.GetQueueIncr(t.Context())
 
