@@ -23,7 +23,7 @@ type testCase struct {
 
 func TestGetQueueIncrIntegrationService(t *testing.T) {
 	cases := []testCase{
-		{name: "GetQueueIncr Integration success : idx = 1", currIdxIncr: 1, expected: "A0"},
+		{name: "[Test] GetQueueIncr Integration success : idx = 1", currIdxIncr: 1, expected: "A0"},
 		{name: "GetQueueIncr Integration success : idx = 11", currIdxIncr: 11, expected: "B0"},
 		{name: "GetQueueIncr Integration success : idx = 260", currIdxIncr: 260, expected: "Z9"},
 	}
